@@ -1,0 +1,23 @@
+# MySQL 8 for Crave (the production database from the design document).
+#   docker compose up -d
+#   mvn spring-boot:run -Dspring-boot.run.profiles=mysql
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: crave-mysql
+    environment:
+      MYSQL_DATABASE: crave
+      MYSQL_USER: crave
+      MYSQL_PASSWORD: crave
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - crave-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      retries: 10
+
+volumes:
+  crave-mysql-data:
